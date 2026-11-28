@@ -2,7 +2,7 @@
 (() => {
   if (
     location.hostname !== 'alainnicolas.fr' ||
-    !/^\/(efrogs|discord|strava)(\/|$)/.test(location.pathname)
+    !/^\/(efrogs|discord|effortprint)(\/|$)/.test(location.pathname)
   )
     return;
   const id = 'G-XRJBN4S6Y7';

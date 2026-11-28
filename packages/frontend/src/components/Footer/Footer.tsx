@@ -7,7 +7,7 @@ import veraxLogo from '@/assets/verax-logo.svg';
 
 const links = [
   {
-    href: 'https://github.com/alainncls/strava-segments-to-attestations',
+    href: 'https://github.com/alainncls/effortprint',
     label: 'GitHub',
     icon: githubIcon,
   },

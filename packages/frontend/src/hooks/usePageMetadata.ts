@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE_URL = 'https://alainnicolas.fr/strava';
+const SITE_URL = 'https://alainnicolas.fr/effortprint';
 const DEFAULT_IMAGE = `${SITE_URL}/favicon-dark.png`;
 
 interface PageMetadata {
