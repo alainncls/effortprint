@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://alainnicolas.fr/strava/</loc>
+    <loc>https://alainnicolas.fr/effortprint/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://alainnicolas.fr/strava/heatmap</loc>
+    <loc>https://alainnicolas.fr/effortprint/heatmap</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://alainnicolas.fr/strava/attestations</loc>
+    <loc>https://alainnicolas.fr/effortprint/attestations</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://alainnicolas.fr/strava/about</loc>
+    <loc>https://alainnicolas.fr/effortprint/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

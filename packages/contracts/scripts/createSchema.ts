@@ -6,7 +6,7 @@ const SCHEMA = '(uint256 segmentId, uint64 completionDate)';
 const SCHEMA_NAME = 'Strava Segment Completion';
 const SCHEMA_DESCRIPTION =
   'Attestation for completing a Strava segment. Contains the segment ID and completion timestamp.';
-const SCHEMA_CONTEXT = 'https://github.com/alainncls/strava-segments-to-attestations';
+const SCHEMA_CONTEXT = 'https://github.com/alainncls/effortprint';
 
 function getEnvHex(key: string): `0x${string}` {
   const value = process.env[key];
