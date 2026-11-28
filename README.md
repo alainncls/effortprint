@@ -305,4 +305,4 @@ MIT
 
 ## Author
 
-Built by [alain.linea.eth](https://alainnicolas.com)
+Built by [alain.linea.eth](https://alainnicolas.fr)
