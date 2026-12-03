@@ -77,8 +77,6 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: true,
-    // The prerendered routes need their styles before the first paint, not with their lazy chunk.
-    cssCodeSplit: false,
   },
   experimental: {
     // Images resolve against <base href>, so the prerendered and the client URLs are the same string.
