@@ -74,11 +74,48 @@ describe('buildExportSvg', () => {
     const offsets = Array.from(root.querySelectorAll('svg[data-year]')).map((s) =>
       Number(s.getAttribute('y')),
     );
-    expect(offsets[0]).toBe(0);
-    expect(offsets[1]).toBeGreaterThanOrEqual(100);
+    expect(offsets[0]).toBeGreaterThan(0);
+    expect(offsets[1]).toBeGreaterThanOrEqual((offsets[0] ?? 0) + 100);
     expect(offsets[2]).toBeGreaterThanOrEqual((offsets[1] ?? 0) + 120);
-    expect(root.getAttribute('width')).toBe('400');
-    expect(Number(root.getAttribute('height'))).toBeGreaterThanOrEqual(330);
+  });
+
+  it.each([true, false])(
+    'keeps every grid inside the image with padding (framed: %s)',
+    (framed) => {
+      const root = build({ framed });
+      const width = Number(root.getAttribute('width'));
+      const height = Number(root.getAttribute('height'));
+      expect(root.getAttribute('viewBox')).toBe(`0 0 ${String(width)} ${String(height)}`);
+      for (const svg of root.querySelectorAll('svg[data-year]')) {
+        const x = Number(svg.getAttribute('x'));
+        const y = Number(svg.getAttribute('y'));
+        expect(x).toBeGreaterThanOrEqual(12);
+        expect(y).toBeGreaterThanOrEqual(12);
+        expect(x + Number(svg.getAttribute('width'))).toBeLessThanOrEqual(width - 12);
+        expect(y + Number(svg.getAttribute('height'))).toBeLessThanOrEqual(height - 12);
+      }
+    },
+  );
+
+  it('adds a border, the name, the URL and the author by default', () => {
+    const root = build();
+    const text = root.textContent;
+    expect(text).toContain('Effortprint');
+    expect(text).toContain('alainnicolas.fr/effortprint');
+    expect(text).toContain('alain.linea.eth');
+    expect(root.querySelector('rect[stroke]')).not.toBeNull();
+    // A narrow grid still leaves room for the credit line.
+    document.body.innerHTML = yearSvg(2026, 100, 50);
+    years = Array.from(document.querySelectorAll<SVGSVGElement>('svg[data-year]'));
+    expect(Number(build().getAttribute('width'))).toBeGreaterThanOrEqual(280);
+  });
+
+  it('removes all decoration when framed is false', () => {
+    const root = build({ framed: false });
+    expect(root.textContent).not.toContain('Effortprint');
+    expect(root.textContent).not.toContain('alain.linea.eth');
+    expect(root.querySelector('rect[stroke]')).toBeNull();
+    expect(root.getAttribute('width')).toBe('424');
   });
 
   it('orders the years newest first', () => {

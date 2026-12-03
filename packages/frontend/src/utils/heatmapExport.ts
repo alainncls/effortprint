@@ -6,12 +6,22 @@ export interface ExportOptions {
   toYear: number;
   // Shades for levels 1 to 5; the page shades stay when absent.
   colors?: readonly string[];
+  // Border, name, URL and author credit. The padding stays when it is off.
+  framed?: boolean;
 }
 
+import { SITE_URL } from '@/hooks/usePageMetadata';
+import { BRAND } from '@/utils/constants';
 import { EMPTY_CELL } from '@/utils/heatmapPalettes';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const GAP = 16;
+const PADDING = 12;
+const FRAME_PADDING = 24;
+const CREDIT_HEIGHT = 44;
+// Space for the credit lines below the narrowest grid.
+const CREDIT_MIN_WIDTH = 280;
+const CREDIT = `${SITE_URL.replace(/^https:\/\//, '')} · by alain.linea.eth`;
 const FONT_STACK = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 
 export function buildExportSvg(years: SVGSVGElement[], options: ExportOptions): string {
@@ -24,8 +34,11 @@ export function buildExportSvg(years: SVGSVGElement[], options: ExportOptions): 
   const background = document.createElementNS(SVG_NS, 'rect');
   root.append(background);
 
+  const framed = options.framed ?? true;
+  const pad = framed ? FRAME_PADDING : PADDING;
+  const text = options.dark ? '#e6e6e6' : '#1f2328';
   let width = 0;
-  let y = 0;
+  let y = pad;
   for (const svg of selected) {
     const clone = svg.cloneNode(true) as SVGSVGElement;
     clone.querySelectorAll('title, desc').forEach((el) => {
@@ -49,15 +62,36 @@ export function buildExportSvg(years: SVGSVGElement[], options: ExportOptions): 
       });
     // Page CSS and currentColor do not resolve in a standalone image.
     clone.querySelectorAll('text, tspan').forEach((el) => {
-      el.setAttribute('fill', options.dark ? '#e6e6e6' : '#1f2328');
+      el.setAttribute('fill', text);
     });
-    clone.setAttribute('x', '0');
+    clone.setAttribute('x', String(pad));
     clone.setAttribute('y', String(y));
     root.append(clone);
     width = Math.max(width, Number(svg.getAttribute('width')));
     y += Number(svg.getAttribute('height')) + GAP;
   }
-  const height = Math.max(0, y - GAP);
+  let height = Math.max(pad, y - GAP) + pad;
+
+  if (framed) {
+    width = Math.max(width, CREDIT_MIN_WIDTH);
+    const name = document.createElementNS(SVG_NS, 'text');
+    name.setAttribute('x', String(pad));
+    name.setAttribute('y', String(height + 4));
+    name.setAttribute('font-size', '13');
+    name.setAttribute('font-weight', '600');
+    name.setAttribute('fill', text);
+    name.textContent = BRAND;
+    const line = document.createElementNS(SVG_NS, 'text');
+    line.setAttribute('x', String(pad));
+    line.setAttribute('y', String(height + 20));
+    line.setAttribute('font-size', '10');
+    line.setAttribute('opacity', '0.7');
+    line.setAttribute('fill', text);
+    line.textContent = CREDIT;
+    root.append(name, line);
+    height += CREDIT_HEIGHT;
+  }
+  width += 2 * pad;
 
   root.setAttribute('width', String(width));
   root.setAttribute('height', String(height));
@@ -66,6 +100,17 @@ export function buildExportSvg(years: SVGSVGElement[], options: ExportOptions): 
   background.setAttribute('width', '100%');
   background.setAttribute('height', '100%');
   background.setAttribute('fill', options.dark ? '#121212' : '#ffffff');
+  if (framed) {
+    const border = document.createElementNS(SVG_NS, 'rect');
+    border.setAttribute('x', '0.5');
+    border.setAttribute('y', '0.5');
+    border.setAttribute('width', String(width - 1));
+    border.setAttribute('height', String(height - 1));
+    border.setAttribute('rx', '8');
+    border.setAttribute('fill', 'none');
+    border.setAttribute('stroke', options.dark ? '#2e2e33' : '#d8d8de');
+    root.append(border);
+  }
 
   return new XMLSerializer().serializeToString(root);
 }
