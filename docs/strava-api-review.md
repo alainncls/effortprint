@@ -87,8 +87,8 @@ Status: **OK** (meets the rule), **Gap** (change needed), **Block** (blocks the 
 | D6 | No location data cached or stored | Policy §5.7 | OK | Not in `StoredActivity`. |
 | D7 | No Persistent Index, no bulk export, no AI use | Policy §5.3, §5.5, §5.6 | OK for the heatmap | No server store, no AI processing. |
 | D8 | Deauthorization webhook | Getting started (webhooks section); reported review criterion | Block | Add a Netlify function for the subscription (GET challenge, POST events). On `authorized: "false"`, log and acknowledge. With no server data, the webhook has nothing to delete, but Strava expects it. |
-| D10 | No Strava Data in analytics or advertising | Policy §5.9, §5.10 | Check | Analytics receive page paths only. Keep activity, segment and athlete IDs out of every URL that analytics read. |
 | D9 | Use `/oauth/revoke` (only endpoint from 2027-06-01) | Authentication | Gap | Use it in D5. |
+| D10 | No Strava Data in analytics or advertising | Policy §5.9, §5.10 | Check | Analytics receive page paths only. Keep activity, segment and athlete IDs out of every URL that analytics read. |
 
 ### 4.4 Onchain attestations
 
