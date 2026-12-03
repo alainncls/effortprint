@@ -101,13 +101,13 @@ describe('buildExportSvg', () => {
     const root = build();
     const text = root.textContent;
     expect(text).toContain('Effortprint');
-    expect(text).toContain('strava.alainnicolas.fr');
+    expect(text).toContain('alainnicolas.fr/effortprint');
     expect(text).toContain('alain.linea.eth');
     expect(root.querySelector('rect[stroke]')).not.toBeNull();
     // A narrow grid still leaves room for the credit line.
     document.body.innerHTML = yearSvg(2026, 100, 50);
     years = Array.from(document.querySelectorAll<SVGSVGElement>('svg[data-year]'));
-    expect(Number(build().getAttribute('width'))).toBeGreaterThanOrEqual(240);
+    expect(Number(build().getAttribute('width'))).toBeGreaterThanOrEqual(280);
   });
 
   it('removes all decoration when framed is false', () => {

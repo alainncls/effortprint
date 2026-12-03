@@ -20,8 +20,8 @@ const PADDING = 12;
 const FRAME_PADDING = 24;
 const CREDIT_HEIGHT = 44;
 // Space for the credit lines below the narrowest grid.
-const CREDIT_MIN_WIDTH = 240;
-const CREDIT = `${new URL(SITE_URL).host} · by alain.linea.eth`;
+const CREDIT_MIN_WIDTH = 280;
+const CREDIT = `${SITE_URL.replace(/^https:\/\//, '')} · by alain.linea.eth`;
 const FONT_STACK = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 
 export function buildExportSvg(years: SVGSVGElement[], options: ExportOptions): string {
