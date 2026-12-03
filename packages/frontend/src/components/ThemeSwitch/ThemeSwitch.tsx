@@ -1,14 +1,15 @@
-import React, { useState } from 'react';
-import { readThemeMode, setThemeMode, type ThemeMode } from '@/utils/theme';
+import React, { useSyncExternalStore } from 'react';
+import { onThemeChange, readThemeMode, setThemeMode, type ThemeMode } from '@/utils/theme';
 import styles from './ThemeSwitch.module.css';
 
+// The prerendered HTML shows the system theme: hydration starts from it, then reads the saved one.
+const serverMode = (): ThemeMode => 'system';
+
 export default function ThemeSwitch(): React.JSX.Element {
-  const [mode, setMode] = useState<ThemeMode>(readThemeMode);
+  const mode = useSyncExternalStore(onThemeChange, readThemeMode, serverMode);
 
   const handleChange = (event: React.ChangeEvent<HTMLSelectElement>): void => {
-    const next = event.target.value as ThemeMode;
-    setThemeMode(next);
-    setMode(next);
+    setThemeMode(event.target.value as ThemeMode);
   };
 
   return (

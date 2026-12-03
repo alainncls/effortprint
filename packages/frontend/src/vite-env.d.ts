@@ -28,3 +28,12 @@ declare module '*.module.css' {
   const classes: Record<string, string>;
   export default classes;
 }
+
+// jsdom ships no types: only what the build prerender uses.
+declare module 'jsdom' {
+  export class JSDOM {
+    constructor(html: string);
+    readonly window: Window;
+    serialize(): string;
+  }
+}
