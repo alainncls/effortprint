@@ -1,5 +1,7 @@
 # Activity heatmap integration plan
 
+Effortprint now uses `https://alainnicolas.fr/effortprint/` and `github.com/alainncls/effortprint`. The decisions below record the original project plan.
+
 Status: done, revision 7. Pull requests 1 to 5 are merged (section 13). Date: 2026-11-21. Baseline commit: `436ca05` (`main`).
 
 Revision 2 adds the audit done with the Ponytail plugin, the checks of the Strava legal texts, and the cuts that Ponytail makes in this plan (section 6.1).

@@ -1,5 +1,7 @@
 # SEO and Lighthouse Audit Report
 
+Effortprint now uses `https://alainnicolas.fr/effortprint/`. This report records the original audit.
+
 Audit date: May 8, 2026
 Production URL audited: <https://strava.alainnicolas.fr/>
 Secondary host checked: <https://strava-attestations.netlify.app/>
