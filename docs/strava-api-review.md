@@ -43,6 +43,8 @@ Strava can change these texts at any time (Agreement, preamble and 14.4.1). Read
 | Fee | Portal fee, default 0.0001 ETH, paid by the athlete | `StravaPortal.sol` (`fee`) |
 | Deauthorization | No webhook. Logout clears the local cache. The About page links to Strava "My Apps". | `About.tsx`, `StravaAuthProvider.tsx` |
 | Privacy text | Section "Privacy and your data" on `/about`. No separate privacy policy, no terms, no support contact. | `About.tsx` |
+| Public URL | `https://alainnicolas.fr/effortprint/`, served through the portfolio proxy. The OAuth redirect on this host is `/effortprint/oauth`. | `main.tsx`, `StravaLoginButton.tsx`, `constants.ts` |
+| Analytics | Google Analytics after an opt-in banner, on `alainnicolas.fr` only. It sends page paths, not `/oauth`. Insights on the other hosts, when enabled. | `public/project-analytics.js`, `hooks/useInsights.ts` |
 | Brand | "Connect with Strava" button, "Powered by Strava" in the footer, "View on Strava" in the heatmap day panel. Name has no "Strava". | Screenshots 01, 02, 03 |
 
 ## 4. Checklist
@@ -55,7 +57,7 @@ Status: **OK** (meets the rule), **Gap** (change needed), **Block** (blocks the 
 | --- | --- | --- | --- | --- |
 | A1 | Strava subscription on the developer account | Getting started; Policy §3.3 | Check | Confirm the subscription is active. |
 | A2 | Application near its capacity of 10 before the review | Rate limits; Policy §3.6 | Check | Record the connected athlete count on the settings page on the day of the submission. |
-| A3 | Callback domain is the production domain | Getting started | Check | Confirm `strava.alainnicolas.fr` in the API settings. |
+| A3 | Callback domain is the production domain | Getting started | Check | Confirm `alainnicolas.fr` (redirect `/effortprint/oauth`) in the API settings. |
 | A4 | No rate-limit circumvention | Policy §3.7 | OK | One client ID, no token pool. |
 | A5 | Efficient API use (Strava says apps under 100 users rarely need more limits) | Rate limits | OK | Heatmap: 1 request per 200 activities, full sync once a day. |
 | A6 | Throttle with the rate-limit headers | Rate limits | Gap | Read `X-ReadRateLimit-Usage` and stop a backfill near the 15-minute limit. 429 handling exists already. |
@@ -70,7 +72,7 @@ Status: **OK** (meets the rule), **Gap** (change needed), **Block** (blocks the 
 | P4 | Privacy policy discloses Personal Data sent to Strava | Policy §7.5 | Block | Include in `/privacy` (OAuth code, token, requests). |
 | P5 | Support contact and account links | Policy §2.4 | Gap | Add a contact address in the footer and in `/privacy`. |
 | P6 | Terms of service do not conflict with the Agreement and contain third-party disclaimers | Policy §9.1, §9.2 | Gap | Publish short terms, or confirm with Strava that a free app with no account needs none. |
-| P7 | Subprocessor list on request | Policy §7.7 | Gap | List Netlify, Infura, Reown, Insights in `/privacy`. |
+| P7 | Subprocessor list on request | Policy §7.7 | Gap | List Netlify, the `alainnicolas.fr` proxy, Google Analytics, Insights, Infura and Reown in `/privacy`. |
 | P8 | Show the scope need before and after the authorization; check the granted scope | Authentication | Gap | Read `scope` from the token response; show an error if `activity:read_all` is missing. |
 
 ### 4.3 Data display, storage and deletion
@@ -85,6 +87,7 @@ Status: **OK** (meets the rule), **Gap** (change needed), **Block** (blocks the 
 | D6 | No location data cached or stored | Policy §5.7 | OK | Not in `StoredActivity`. |
 | D7 | No Persistent Index, no bulk export, no AI use | Policy §5.3, §5.5, §5.6 | OK for the heatmap | No server store, no AI processing. |
 | D8 | Deauthorization webhook | Getting started (webhooks section); reported review criterion | Block | Add a Netlify function for the subscription (GET challenge, POST events). On `authorized: "false"`, log and acknowledge. With no server data, the webhook has nothing to delete, but Strava expects it. |
+| D10 | No Strava Data in analytics or advertising | Policy §5.9, §5.10 | Check | Analytics receive page paths only. Keep activity, segment and athlete IDs out of every URL that analytics read. |
 | D9 | Use `/oauth/revoke` (only endpoint from 2027-06-01) | Authentication | Gap | Use it in D5. |
 
 ### 4.4 Onchain attestations
@@ -144,13 +147,13 @@ Confirm the fields on the form itself; the developer site does not list them.
 | Field | Value |
 | --- | --- |
 | Application name | Effortprint |
-| Website | https://strava.alainnicolas.fr |
+| Website | https://alainnicolas.fr/effortprint/ |
 | Client ID | From the Strava API settings |
 | Description | A free web app. It shows a connected athlete a calendar of their own activities, and lets them export it as an image. |
 | Scopes | `read,activity:read_all`, with the reason: private activities are part of the calendar of the athlete. |
 | Data storage | No server storage. Browser cache of 48 hours (after step 3), no location data. |
 | Deletion | Logout, "Delete my data", revocation webhook. |
-| Privacy policy | https://strava.alainnicolas.fr/privacy (after step 2) |
+| Privacy policy | https://alainnicolas.fr/effortprint/privacy (after step 2) |
 | Current athletes and expected growth | From the settings page; owner estimate |
 | API use | Requests per sync, daily peak from the settings page |
 
