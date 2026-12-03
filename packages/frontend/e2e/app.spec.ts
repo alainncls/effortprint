@@ -78,6 +78,27 @@ test('renders the about route from the production build', async ({ page }) => {
   runtime.assertClean();
 });
 
+test('starts each public route without a loading screen', async ({ page }) => {
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      if (document.querySelector('[role="status"]')?.textContent.includes('Loading')) {
+        sessionStorage.setItem('route-loader-seen', '1');
+      }
+    }).observe(document, { childList: true, subtree: true });
+  });
+
+  for (const [path, heading] of [
+    ['/', /your efforts, in print/i],
+    ['/heatmap', /activity heatmap/i],
+    ['/attestations', /prove your strava segments onchain/i],
+    ['/about', /about effortprint/i],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+    expect(await page.evaluate(() => sessionStorage.getItem('route-loader-seen'))).toBeNull();
+  }
+});
+
 test('renders the OAuth error state instead of crashing', async ({ page }) => {
   const runtime = monitorRuntime(page);
 
