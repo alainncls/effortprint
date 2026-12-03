@@ -87,9 +87,6 @@ export default function Hub(): React.JSX.Element {
             ) : (
               <StravaLoginButton />
             )}
-            <a href="#how" className={styles.secondary}>
-              How it works
-            </a>
           </div>
           <p className={styles.note}>
             Free. Read-only access to Strava. You can revoke it at any time.
