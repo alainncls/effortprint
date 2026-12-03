@@ -7,7 +7,7 @@ import veraxLogo from '@/assets/verax-logo.svg';
 
 const links = [
   {
-    href: 'https://github.com/alainncls/strava-segments-to-attestations',
+    href: 'https://github.com/alainncls/effortprint',
     label: 'GitHub',
     icon: githubIcon,
   },
@@ -21,7 +21,7 @@ export default function Footer(): React.JSX.Element {
       <div className={styles.container}>
         <p className={styles.credit}>
           By{' '}
-          <a href="https://alainnicolas.com" target="_blank" rel="noopener noreferrer">
+          <a href="https://alainnicolas.fr" target="_blank" rel="noopener noreferrer">
             alain.linea.eth
           </a>
         </p>

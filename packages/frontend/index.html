@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <base href="/" />
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
@@ -24,7 +25,7 @@
     <meta name="robots" content="index,follow" />
     <meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
-    <link rel="canonical" href="https://strava.alainnicolas.fr/" />
+    <link rel="canonical" href="https://alainnicolas.fr/effortprint/" />
     <meta
       property="og:title"
       content="Effortprint | Strava activity heatmap and segment attestations"
@@ -34,8 +35,8 @@
       content="Strava activity heatmap and onchain segment attestations on Linea."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://strava.alainnicolas.fr/" />
-    <meta property="og:image" content="https://strava.alainnicolas.fr/favicon-dark.png" />
+    <meta property="og:url" content="https://alainnicolas.fr/effortprint/" />
+    <meta property="og:image" content="https://alainnicolas.fr/effortprint/favicon-dark.png" />
     <meta name="twitter:card" content="summary" />
     <meta
       name="twitter:title"
@@ -45,20 +46,20 @@
       name="twitter:description"
       content="Strava activity heatmap and onchain segment attestations on Linea."
     />
-    <meta name="twitter:image" content="https://strava.alainnicolas.fr/favicon-dark.png" />
+    <meta name="twitter:image" content="https://alainnicolas.fr/effortprint/favicon-dark.png" />
     <script id="page-json-ld" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Effortprint",
-        "url": "https://strava.alainnicolas.fr/",
+        "url": "https://alainnicolas.fr/effortprint/",
         "applicationCategory": "SportsApplication",
         "operatingSystem": "Web",
         "description": "Effortprint turns your Strava activities into a yearly activity heatmap, and your completed Strava segments into onchain attestations on Linea.",
         "creator": {
           "@type": "Person",
           "name": "alain.linea.eth",
-          "url": "https://alainnicolas.com"
+          "url": "https://alainnicolas.fr"
         },
         "offers": {
           "@type": "Offer",
@@ -80,11 +81,11 @@
         <h2>Two tools</h2>
         <ul>
           <li>
-            <a href="/heatmap">Activity heatmap</a>: one colored cell for each day of each year,
+            <a href="./heatmap">Activity heatmap</a>: one colored cell for each day of each year,
             filters by sport, PNG and SVG export.
           </li>
           <li>
-            <a href="/attestations">Segment Attestations</a>: turn a segment you completed into a
+            <a href="./attestations">Segment Attestations</a>: turn a segment you completed into a
             Verax attestation on Linea. Needs a wallet.
           </li>
         </ul>
@@ -92,10 +93,11 @@
         <p>
           Heatmap data stays in your browser for 7 days at most. An attestation is public and
           permanent on Linea: wallet address, segment ID and completion date.
-          <a href="/about">About Effortprint</a>
+          <a href="./about">About Effortprint</a>
         </p>
       </main>
     </div>
+    <script src="/project-analytics.js" defer></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
