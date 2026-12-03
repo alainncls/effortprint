@@ -12,7 +12,9 @@ if (!rootElement) {
 
 ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter
+      basename={window.location.pathname.startsWith('/effortprint/') ? '/effortprint' : '/'}
+    >
       <App />
     </BrowserRouter>
   </React.StrictMode>,

@@ -35,7 +35,7 @@ export default function Hub(): React.JSX.Element {
       applicationCategory: 'SportsApplication',
       operatingSystem: 'Web',
       description: DESCRIPTION,
-      creator: { '@type': 'Person', name: 'alain.linea.eth', url: 'https://alainnicolas.com' },
+      creator: { '@type': 'Person', name: 'alain.linea.eth', url: 'https://alainnicolas.fr' },
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
   });

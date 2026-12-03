@@ -28,7 +28,7 @@ export default function Attestations(): React.JSX.Element {
       creator: {
         '@type': 'Person',
         name: 'alain.linea.eth',
-        url: 'https://alainnicolas.com',
+        url: 'https://alainnicolas.fr',
       },
       offers: {
         '@type': 'Offer',

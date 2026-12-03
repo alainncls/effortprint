@@ -1,6 +1,6 @@
 # Effortprint
 
-Two tools for your Strava activities, at [strava.alainnicolas.fr](https://strava.alainnicolas.fr). Effortprint is not a Strava product.
+Two tools for your Strava activities, at [alainnicolas.fr/effortprint](https://alainnicolas.fr/effortprint/). Effortprint is not a Strava product.
 
 - **Activity heatmap** (`/heatmap`): one colored cell for each day of each year, from the distance or the duration of your activities. Filters, thresholds, 22 palettes, PNG and SVG export. The activities stay in the browser (`localStorage`, 7 days at most).
 - **Segment Attestations** (`/attestations`): verifiable onchain attestations for Strava segments you completed, on [Linea](https://linea.build/) with the [Verax](https://ver.ax/) attestation protocol.
@@ -46,8 +46,8 @@ Two tools for your Strava activities, at [strava.alainnicolas.fr](https://strava
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/alainncls/strava-segments-to-attestations.git
-cd strava-segments-to-attestations
+git clone https://github.com/alainncls/effortprint.git
+cd effortprint
 pnpm install
 ```
 
@@ -305,4 +305,4 @@ MIT
 
 ## Author
 
-Built by [alain.linea.eth](https://alainnicolas.com)
+Built by [alain.linea.eth](https://alainnicolas.fr)
