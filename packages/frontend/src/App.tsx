@@ -1,15 +1,15 @@
-import React, { lazy } from 'react';
+import React from 'react';
 import { Route, Routes } from 'react-router-dom';
 import Layout from '@/components/Layout/Layout';
 import { useInsights } from '@/hooks/useInsights';
 import { StravaAuthProvider } from '@/hooks/StravaAuthProvider';
-
-const Hub = lazy(() => import('@/screens/Hub/Hub'));
-const Attestations = lazy(() => import('@/screens/Attestations/Attestations'));
-const StravaCallback = lazy(() => import('@/screens/StravaCallback/StravaCallback'));
-const About = lazy(() => import('@/screens/About/About'));
-const Heatmap = lazy(() => import('@/screens/Heatmap/Heatmap'));
-const NotFound = lazy(() => import('@/screens/NotFound/NotFound'));
+// Eager routes: a lazy route chunk shows a loader on every cold load (issue #76).
+import Hub from '@/screens/Hub/Hub';
+import Attestations from '@/screens/Attestations/Attestations';
+import StravaCallback from '@/screens/StravaCallback/StravaCallback';
+import About from '@/screens/About/About';
+import Heatmap from '@/screens/Heatmap/Heatmap';
+import NotFound from '@/screens/NotFound/NotFound';
 
 function App(): React.JSX.Element {
   useInsights();

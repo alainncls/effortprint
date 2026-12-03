@@ -83,6 +83,7 @@ function HeatmapTool({ athleteId }: { athleteId: number }): React.JSX.Element {
     dark: resolvedTheme() === 'dark',
     hideFuture: true,
     newestFirst: true,
+    framed: true,
   }));
   const [exportError, setExportError] = useState<string | null>(null);
   const [openDay, setOpenDay] = useState<{ key: string; anchor: SVGRectElement } | null>(null);
@@ -232,6 +233,16 @@ function HeatmapTool({ athleteId }: { athleteId: number }): React.JSX.Element {
             }}
           />
           Newest year first
+        </label>
+        <label className={styles.check}>
+          <input
+            type="checkbox"
+            checked={exportOptions.framed}
+            onChange={(e) => {
+              setExportOptions((o) => ({ ...o, framed: e.target.checked }));
+            }}
+          />
+          Frame and credit
         </label>
         <div className={styles.actions}>
           <Button type="button" variant="primary" onClick={() => void handleExport('png')}>
