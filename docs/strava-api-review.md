@@ -33,7 +33,7 @@ Strava can change these texts at any time (Agreement, preamble and 14.4.1). Read
 
 | Topic | Fact | Evidence |
 | --- | --- | --- |
-| Capacity | 10 athletes, tier Standard, read limit 200 / 15 min and 2,000 / day | Strava API settings, 2026-11-21 (`docs/heatmap-integration-plan.md`, 5.4) |
+| Capacity | 10 athletes, tier Standard, read limit 200 / 15 min and 2,000 / day | Strava API settings, 2026-11-21 |
 | Scope | `read,activity:read_all` | `packages/frontend/src/components/StravaLoginButton/StravaLoginButton.tsx` |
 | Token | Access token in `sessionStorage`, about 6 hours. No refresh token goes to the browser or to a store. | `packages/functions/src/auth.ts`, `StravaAuthProvider.tsx` |
 | Heatmap cache | `localStorage`, per athlete. Fields: id, name, sport type, local start date, distance, moving time. No location, no polyline. Deleted after 7 days and at logout. | `packages/frontend/src/utils/activityStore.ts`, `utils/heatmap.ts` |

@@ -22,7 +22,7 @@
     "lint": "pnpm --filter @strava-attestations/shared build && eslint . --max-warnings 0",
     "typecheck": "pnpm --filter @strava-attestations/shared build && tsc && pnpm -r run typecheck",
     "lint:fix": "pnpm --filter @strava-attestations/shared build && eslint . --fix --max-warnings 0",
-    "test": "pnpm -r test",
+    "test": "pnpm -r test && node --test scripts/repo-policy.test.ts",
     "test:e2e": "pnpm --filter @strava-attestations/frontend test:e2e",
     "test:coverage": "pnpm -r test:coverage",
     "verify:oauth-preview": "pnpm --filter @strava-attestations/functions exec tsx verify-netlify-preview.ts"
