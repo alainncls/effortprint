@@ -1,22 +1,27 @@
-import { useEffect } from 'react';
+import { createContext, useContext, useEffect } from 'react';
 
 const SITE_URL = 'https://alainnicolas.fr/effortprint';
 const DEFAULT_IMAGE = `${SITE_URL}/favicon-dark.png`;
 
-interface PageMetadata {
+export interface PageMetadata {
   title: string;
   description: string;
   path: string;
-  robots?: string;
-  type?: string;
-  schema?: Record<string, unknown>;
+  robots?: string | undefined;
+  type?: string | undefined;
+  schema?: Record<string, unknown> | undefined;
 }
 
 function absoluteUrl(path: string): string {
   return `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
-function upsertMeta(attribute: 'name' | 'property', key: string, content: string): void {
+function upsertMeta(
+  document: Document,
+  attribute: 'name' | 'property',
+  key: string,
+  content: string,
+): void {
   let element = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
 
   if (!element) {
@@ -28,7 +33,7 @@ function upsertMeta(attribute: 'name' | 'property', key: string, content: string
   element.content = content;
 }
 
-function upsertCanonical(url: string): void {
+function upsertCanonical(document: Document, url: string): void {
   let element = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
 
   if (!element) {
@@ -40,7 +45,7 @@ function upsertCanonical(url: string): void {
   element.href = url;
 }
 
-function upsertJsonLd(schema?: Record<string, unknown>): void {
+function upsertJsonLd(document: Document, schema?: Record<string, unknown>): void {
   const id = 'page-json-ld';
   let element = document.getElementById(id) as HTMLScriptElement | null;
 
@@ -59,31 +64,40 @@ function upsertJsonLd(schema?: Record<string, unknown>): void {
   element.textContent = JSON.stringify(schema);
 }
 
-export function usePageMetadata({
-  title,
-  description,
-  path,
-  robots = 'index,follow',
-  type = 'website',
-  schema,
-}: PageMetadata): void {
-  useEffect(() => {
-    const url = absoluteUrl(path);
+// The prerender applies the same metadata to the built HTML of each route.
+export function applyPageMetadata(
+  document: Document,
+  { title, description, path, robots = 'index,follow', type = 'website', schema }: PageMetadata,
+): void {
+  const url = absoluteUrl(path);
 
-    document.title = title;
-    upsertCanonical(url);
-    upsertMeta('name', 'description', description);
-    upsertMeta('name', 'robots', robots);
-    upsertMeta('property', 'og:title', title);
-    upsertMeta('property', 'og:description', description);
-    upsertMeta('property', 'og:type', type);
-    upsertMeta('property', 'og:url', url);
-    upsertMeta('property', 'og:image', DEFAULT_IMAGE);
-    upsertMeta('name', 'twitter:card', 'summary');
-    upsertMeta('name', 'twitter:title', title);
-    upsertMeta('name', 'twitter:description', description);
-    upsertMeta('name', 'twitter:image', DEFAULT_IMAGE);
-    upsertJsonLd(schema);
+  document.title = title;
+  upsertCanonical(document, url);
+  upsertMeta(document, 'name', 'description', description);
+  upsertMeta(document, 'name', 'robots', robots);
+  upsertMeta(document, 'property', 'og:title', title);
+  upsertMeta(document, 'property', 'og:description', description);
+  upsertMeta(document, 'property', 'og:type', type);
+  upsertMeta(document, 'property', 'og:url', url);
+  upsertMeta(document, 'property', 'og:image', DEFAULT_IMAGE);
+  upsertMeta(document, 'name', 'twitter:card', 'summary');
+  upsertMeta(document, 'name', 'twitter:title', title);
+  upsertMeta(document, 'name', 'twitter:description', description);
+  upsertMeta(document, 'name', 'twitter:image', DEFAULT_IMAGE);
+  upsertJsonLd(document, schema);
+}
+
+// The server render runs no effect: it collects the metadata through this context.
+export const MetadataCollector = createContext<((metadata: PageMetadata) => void) | undefined>(
+  undefined,
+);
+
+export function usePageMetadata(metadata: PageMetadata): void {
+  useContext(MetadataCollector)?.(metadata);
+  const { title, description, path, robots, type, schema } = metadata;
+
+  useEffect(() => {
+    applyPageMetadata(document, { title, description, path, robots, type, schema });
   }, [description, path, robots, schema, title, type]);
 }
 

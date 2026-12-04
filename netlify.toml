@@ -13,32 +13,32 @@
 
 [[redirects]]
   from = "/about"
-  to = "/index.html"
+  to = "/about.html"
   status = 200
 
 [[redirects]]
   from = "/about/"
-  to = "/index.html"
+  to = "/about.html"
   status = 200
 
 [[redirects]]
   from = "/heatmap"
-  to = "/index.html"
+  to = "/heatmap.html"
   status = 200
 
 [[redirects]]
   from = "/heatmap/"
-  to = "/index.html"
+  to = "/heatmap.html"
   status = 200
 
 [[redirects]]
   from = "/attestations"
-  to = "/index.html"
+  to = "/attestations.html"
   status = 200
 
 [[redirects]]
   from = "/attestations/"
-  to = "/index.html"
+  to = "/attestations.html"
   status = 200
 
 [[redirects]]
