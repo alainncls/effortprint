@@ -43,12 +43,12 @@
 
 [[redirects]]
   from = "/oauth"
-  to = "/index.html"
+  to = "/oauth.html"
   status = 200
 
 [[redirects]]
   from = "/oauth/"
-  to = "/index.html"
+  to = "/oauth.html"
   status = 200
 
 [[redirects]]
@@ -73,6 +73,11 @@
 
 [[headers]]
   for = "/oauth"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/oauth/"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 

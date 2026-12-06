@@ -22,9 +22,17 @@ export default function Footer(): React.JSX.Element {
       <div className={styles.container}>
         <p className={styles.credit}>
           By{' '}
-          <a href="https://alainnicolas.fr" target="_blank" rel="noopener noreferrer">
-            alain.linea.eth
+          <a
+            href="https://alainnicolas.fr/en/projects/strava-segment-attestations/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Alain Nicolas
           </a>
+          {' · '}
+          <a href="https://alainnicolas.fr/efrogs/">eFrogs</a>
+          {' · '}
+          <a href="https://alainnicolas.fr/discord/">Discord</a>
         </p>
 
         <a href="https://www.strava.com" target="_blank" rel="noopener noreferrer">

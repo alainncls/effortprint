@@ -64,10 +64,10 @@ export default function Header(): React.JSX.Element {
   return (
     <header className={styles.header}>
       <div className={styles.container}>
-        <Link to="/" className={styles.logo}>
+        <a href="./" className={styles.logo}>
           <img src={logoEthOrange} alt="" width="24" height="24" />
           <span>{BRAND}</span>
-        </Link>
+        </a>
 
         <nav className={styles.nav}>
           <Link to="/heatmap" className={styles.navLink}>
