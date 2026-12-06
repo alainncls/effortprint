@@ -9,6 +9,7 @@ import Attestations from '@/screens/Attestations/Attestations';
 import StravaCallback from '@/screens/StravaCallback/StravaCallback';
 import About from '@/screens/About/About';
 import Heatmap from '@/screens/Heatmap/Heatmap';
+import Privacy from '@/screens/Privacy/Privacy';
 import NotFound from '@/screens/NotFound/NotFound';
 
 function App(): React.JSX.Element {
@@ -23,6 +24,7 @@ function App(): React.JSX.Element {
           <Route path="/oauth" element={<StravaCallback />} />
           <Route path="/heatmap" element={<Heatmap />} />
           <Route path="/about" element={<About />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
