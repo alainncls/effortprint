@@ -71,6 +71,11 @@ a {
   text-underline-offset: 0.2em;
 }
 
+main p a:not([class]),
+main li a:not([class]) {
+  text-decoration: underline;
+}
+
 a:hover {
   text-decoration: underline;
 }
