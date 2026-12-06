@@ -43,9 +43,9 @@ function prerender(): Plugin {
       const oauth = new JSDOM(template);
       const head = oauth.window.document.head;
       head.querySelector('link[rel="canonical"]')?.remove();
-      head
-        .querySelectorAll('meta[property^="og:"], meta[name^="twitter:"]')
-        .forEach((meta) => meta.remove());
+      head.querySelectorAll('meta[property^="og:"], meta[name^="twitter:"]').forEach((meta) => {
+        meta.remove();
+      });
       head.querySelector('meta[name="robots"]')?.setAttribute('content', 'noindex,nofollow');
       oauth.window.document.title = 'Strava sign-in | Effortprint';
       writeFileSync(resolve(dist, 'oauth.html'), oauth.serialize());
