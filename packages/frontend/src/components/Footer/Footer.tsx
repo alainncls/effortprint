@@ -36,7 +36,9 @@ export default function Footer(): React.JSX.Element {
           />
         </a>
 
-        <Link to="/privacy">Privacy</Link>
+        <Link className={styles.privacyLink} to="/privacy">
+          Privacy
+        </Link>
 
         <ul className={styles.links}>
           {links.map(({ href, label, icon }) => (
