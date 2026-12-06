@@ -31,7 +31,7 @@ export function toolSchema(
   name: string,
   type = 'WebPage',
   extra: Record<string, unknown>[] = [],
-) {
+): Record<string, unknown> {
   const url = `${SITE_URL}${path}`;
   return {
     '@context': 'https://schema.org',
