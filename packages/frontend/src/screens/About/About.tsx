@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { buttonClassName } from '@/components/Button/buttonClassName';
 import { SITE_URL, usePageMetadata } from '@/hooks/usePageMetadata';
 import { BRAND } from '@/utils/constants';
+import { FAQ } from './faq';
 import styles from './About.module.css';
 
 export default function About(): React.JSX.Element {
@@ -129,6 +130,24 @@ export default function About(): React.JSX.Element {
           <dd>Typed data signatures</dd>
         </dl>
       </section>
+
+      <section className={styles.section}>
+        <h2>Frequently asked questions</h2>
+        {FAQ.map(({ question, answer }) => (
+          <div key={question}>
+            <h3>{question}</h3>
+            <p>{answer}</p>
+          </div>
+        ))}
+      </section>
+
+      <p>
+        Built by{' '}
+        <a href="https://alainnicolas.fr/en/projects/strava-segment-attestations/">
+          Alain Nicolas (alain.linea.eth)
+        </a>
+        .
+      </p>
 
       <Link to="/" className={buttonClassName('primary')}>
         Get started

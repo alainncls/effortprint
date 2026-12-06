@@ -1,3 +1,4 @@
+import HeatmapPreview from '@/screens/Hub/HeatmapPreview';
 import React, {
   useCallback,
   useEffect,
@@ -386,6 +387,28 @@ export default function Heatmap(): React.JSX.Element {
           stay in this browser.
         </p>
         <StravaLoginButton />
+        <section className={styles.guide}>
+          <h2>Read your training at a glance</h2>
+          <p>
+            Each square represents one day. Darker or more saturated colors mark days with more
+            activity, based on the palette and thresholds you choose. Empty cells make breaks easy
+            to spot. Look at a whole year to compare training blocks, or zoom in on recent days to
+            see whether you have been training consistently.
+          </p>
+          <p>
+            Filter by sport to compare like with like, or keep all sports selected to see your
+            overall activity. Switch between distance and moving time: distance works well for
+            comparing rides or runs, while time makes it easier to compare different sports. Adjust
+            the color thresholds to suit your own training rather than someone else's targets.
+          </p>
+          <p>
+            Export a PNG for a training log or an SVG if you need an image that scales cleanly. The
+            heatmap uses read-only Strava access. Its activity cache stays in this browser for up to
+            seven days; signing out clears it. The example below uses generated data, not a Strava
+            account.
+          </p>
+          <HeatmapPreview />
+        </section>
       </main>
     );
   }
