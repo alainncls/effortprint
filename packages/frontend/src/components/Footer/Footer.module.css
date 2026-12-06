@@ -64,3 +64,8 @@
   opacity: 1;
   background: var(--surface-hover);
 }
+
+.privacyLink {
+  color: var(--accent-text);
+  text-decoration: underline;
+}

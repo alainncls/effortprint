@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 
 interface RuntimeMonitor {
@@ -230,3 +231,15 @@ test('follows the system theme and the theme switch without a flash', async ({ p
 
   runtime.assertClean();
 });
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  for (const path of ['/', '/heatmap', '/attestations', '/about']) {
+    test(`passes axe on ${path} in ${colorScheme} mode`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      const results = await new AxeBuilder({ page }).analyze();
+      expect(results.violations).toEqual([]);
+    });
+  }
+}

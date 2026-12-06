@@ -5,7 +5,7 @@ import App from './App';
 import { MetadataCollector, type PageMetadata } from '@/hooks/usePageMetadata';
 
 export const BASENAME = '/effortprint';
-export const PRERENDERED_ROUTES = ['/', '/heatmap', '/attestations', '/about'];
+export const PRERENDERED_ROUTES = ['/', '/heatmap', '/attestations', '/about', '/privacy'];
 export { applyPageMetadata } from '@/hooks/usePageMetadata';
 
 // The page that a first visit shows: no Strava session, no wallet.

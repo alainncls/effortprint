@@ -1,3 +1,4 @@
+# For the standalone Netlify origin only. Crawlers use the host-root robots.txt.
 User-agent: *
 Allow: /
 
