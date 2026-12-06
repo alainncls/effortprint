@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect } from 'react';
 
 const SITE_URL = 'https://alainnicolas.fr/effortprint';
-const DEFAULT_IMAGE = `${SITE_URL}/favicon-dark.png`;
+const DEFAULT_IMAGE = `${SITE_URL}/social.png`;
 
 export interface PageMetadata {
   title: string;
@@ -80,7 +80,12 @@ export function applyPageMetadata(
   upsertMeta(document, 'property', 'og:type', type);
   upsertMeta(document, 'property', 'og:url', url);
   upsertMeta(document, 'property', 'og:image', DEFAULT_IMAGE);
-  upsertMeta(document, 'name', 'twitter:card', 'summary');
+  upsertMeta(document, 'property', 'og:site_name', 'Effortprint');
+  upsertMeta(document, 'property', 'og:locale', 'en_US');
+  upsertMeta(document, 'property', 'og:image:alt', 'Effortprint with an example activity heatmap');
+  upsertMeta(document, 'property', 'og:image:width', '1200');
+  upsertMeta(document, 'property', 'og:image:height', '630');
+  upsertMeta(document, 'name', 'twitter:card', 'summary_large_image');
   upsertMeta(document, 'name', 'twitter:title', title);
   upsertMeta(document, 'name', 'twitter:description', description);
   upsertMeta(document, 'name', 'twitter:image', DEFAULT_IMAGE);
