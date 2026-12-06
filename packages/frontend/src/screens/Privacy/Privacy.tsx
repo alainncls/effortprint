@@ -1,7 +1,7 @@
 import React from 'react';
 import { SITE_URL, usePageMetadata } from '@/hooks/usePageMetadata';
 import { BRAND } from '@/utils/constants';
-import styles from '../About/About.module.css';
+import styles from '@/screens/About/About.module.css';
 
 const title = 'Privacy and your data | Effortprint';
 const description =
