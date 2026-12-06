@@ -1,9 +1,10 @@
+import { homeSchema } from '@/utils/pageSchema';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import StravaLoginButton from '@/components/StravaLoginButton/StravaLoginButton';
 import { buttonClassName } from '@/components/Button/buttonClassName';
 import { useStravaAuth } from '@/hooks/useStravaAuth';
-import { SITE_URL, usePageMetadata } from '@/hooks/usePageMetadata';
+import { usePageMetadata } from '@/hooks/usePageMetadata';
 import { BRAND } from '@/utils/constants';
 import HeatmapPreview from './HeatmapPreview';
 import styles from './Hub.module.css';
@@ -16,17 +17,7 @@ export default function Hub(): React.JSX.Element {
     title: `${BRAND} | Strava activity heatmap and segment attestations`,
     description: DESCRIPTION,
     path: '/',
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: BRAND,
-      url: `${SITE_URL}/`,
-      applicationCategory: 'SportsApplication',
-      operatingSystem: 'Web',
-      description: DESCRIPTION,
-      creator: { '@type': 'Person', name: 'alain.linea.eth', url: 'https://alainnicolas.fr' },
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    },
+    schema: homeSchema,
   });
   const { isAuthenticated } = useStravaAuth();
 

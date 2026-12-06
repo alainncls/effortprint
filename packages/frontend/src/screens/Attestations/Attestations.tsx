@@ -1,3 +1,4 @@
+import { toolSchema } from '@/utils/pageSchema';
 import React, { useCallback, useState } from 'react';
 import Loader from '@/components/Loader/Loader';
 import StravaLoginButton from '@/components/StravaLoginButton/StravaLoginButton';
@@ -5,37 +6,17 @@ import Activities from '@/components/Activities/Activities';
 import SegmentsModal from '@/components/SegmentsModal/SegmentsModal';
 import { useStravaAuth } from '@/hooks/useStravaAuth';
 import { useActivities } from '@/hooks/useActivities';
-import { SITE_URL, usePageMetadata } from '@/hooks/usePageMetadata';
+import { usePageMetadata } from '@/hooks/usePageMetadata';
 import type { Activity } from '@strava-attestations/shared';
-import { BRAND } from '@/utils/constants';
 import styles from './Attestations.module.css';
 
 export default function Attestations(): React.JSX.Element {
   usePageMetadata({
-    title: `Segment Attestations | ${BRAND}`,
+    title: 'Strava segment attestations on Linea with Verax | Effortprint',
     description:
       'Create verifiable onchain attestations for completed Strava segments on Linea with Verax. Connect Strava, choose a segment, and prove your achievement.',
     path: '/attestations',
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: 'Segment Attestations',
-      url: `${SITE_URL}/attestations`,
-      applicationCategory: 'SportsApplication',
-      operatingSystem: 'Web',
-      description:
-        'Create verifiable onchain attestations for completed Strava segments on Linea with Verax.',
-      creator: {
-        '@type': 'Person',
-        name: 'alain.linea.eth',
-        url: 'https://alainnicolas.fr',
-      },
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-      },
-    },
+    schema: toolSchema('/attestations', 'Segment Attestations'),
   });
 
   const { auth, isAuthenticated, getValidToken } = useStravaAuth();

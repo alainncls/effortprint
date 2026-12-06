@@ -1,3 +1,4 @@
+import { toolSchema } from '@/utils/pageSchema';
 import HeatmapPreview from '../Hub/HeatmapPreview';
 import React, {
   useCallback,
@@ -11,7 +12,6 @@ import React, {
 import { usePageMetadata } from '@/hooks/usePageMetadata';
 import { useStravaAuth } from '@/hooks/useStravaAuth';
 import { FULL_SYNC_INTERVAL_MS, useHeatmapSync } from '@/hooks/useHeatmapSync';
-import { BRAND } from '@/utils/constants';
 import { readSettings, writeSettings, type HeatmapSettings } from '@/utils/activityStore';
 import {
   aggregateByDay,
@@ -371,10 +371,11 @@ function HeatmapTool({ athleteId }: { athleteId: number }): React.JSX.Element {
 
 export default function Heatmap(): React.JSX.Element {
   usePageMetadata({
-    title: `Activity heatmap | ${BRAND}`,
+    title: 'Strava activity heatmap for yearly training | Effortprint',
     description:
-      'See each day of your Strava activities as a colored cell, by year or over the last days. Filter by sport, set the thresholds and the colors, and export an image.',
+      'See your Strava activities on a calendar heatmap. Filter by sport, adjust colors and thresholds, and export a PNG or SVG.',
     path: '/heatmap',
+    schema: toolSchema('/heatmap', 'Activity heatmap'),
   });
   const { auth, isAuthenticated } = useStravaAuth();
 

@@ -1,30 +1,28 @@
+import { toolSchema } from '@/utils/pageSchema';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { buttonClassName } from '@/components/Button/buttonClassName';
-import { SITE_URL, usePageMetadata } from '@/hooks/usePageMetadata';
+import { usePageMetadata } from '@/hooks/usePageMetadata';
 import { BRAND } from '@/utils/constants';
 import { FAQ } from './faq';
 import styles from './About.module.css';
 
 export default function About(): React.JSX.Element {
   usePageMetadata({
-    title: `About | ${BRAND}`,
+    title: 'About Effortprint: Strava heatmap and segment attestations',
     description:
       'Learn how Effortprint draws your Strava activity heatmap in your browser, creates Verax attestations for completed segments on Linea, and handles your data.',
     path: '/about',
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'AboutPage',
-      name: `About ${BRAND}`,
-      url: `${SITE_URL}/about`,
-      description:
-        'Learn how Effortprint draws your Strava activity heatmap in your browser, creates Verax attestations for completed segments on Linea, and handles your data.',
-      isPartOf: {
-        '@type': 'WebSite',
-        name: BRAND,
-        url: `${SITE_URL}/`,
+    schema: toolSchema('/about', 'About Effortprint', 'AboutPage', [
+      {
+        '@type': 'FAQPage',
+        mainEntity: FAQ.map(({ question, answer }) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: { '@type': 'Answer', text: answer },
+        })),
       },
-    },
+    ]),
   });
 
   return (
