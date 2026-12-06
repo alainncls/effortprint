@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex,nofollow" />
     <title>Page Not Found | Effortprint</title>
-    <script src="/theme.js"></script>
+    <base href="/" />
+    <script src="theme.js"></script>
     <style>
       :root {
         color-scheme: light dark;
@@ -45,6 +46,13 @@
         color: light-dark(#3a3a41, #c9c9cf);
       }
 
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
       a {
         display: inline-flex;
         align-items: center;
@@ -71,7 +79,12 @@
     <main>
       <h1>Page not found</h1>
       <p>This page does not exist or has moved.</p>
-      <a href="/">Back to home</a>
+      <nav aria-label="Effortprint">
+        <a href="./">Back to home</a>
+        <a href="heatmap">Heatmap</a>
+        <a href="attestations">Attestations</a>
+        <a href="about">About</a>
+      </nav>
     </main>
   </body>
 </html>

@@ -40,6 +40,23 @@ function prerender(): Plugin {
       const dist = resolve(config.root, config.build.outDir);
       const template = readFileSync(resolve(dist, 'index.html'), 'utf8');
 
+      const oauth = new JSDOM(template);
+      const head = oauth.window.document.head;
+      head.querySelector('link[rel="canonical"]')?.remove();
+      head
+        .querySelectorAll('meta[property^="og:"], meta[name^="twitter:"]')
+        .forEach((meta) => meta.remove());
+      head.querySelector('meta[name="robots"]')?.setAttribute('content', 'noindex,nofollow');
+      oauth.window.document.title = 'Strava sign-in | Effortprint';
+      writeFileSync(resolve(dist, 'oauth.html'), oauth.serialize());
+
+      const sitemap = readFileSync(resolve(dist, 'sitemap.xml'), 'utf8');
+      const buildDate = new Date().toISOString().slice(0, 10);
+      writeFileSync(
+        resolve(dist, 'sitemap.xml'),
+        sitemap.replaceAll('</loc>', `</loc>\n    <lastmod>${buildDate}</lastmod>`),
+      );
+
       for (const route of server.PRERENDERED_ROUTES) {
         const { html, metadata } = await server.render(route);
         const dom = new JSDOM(template);
