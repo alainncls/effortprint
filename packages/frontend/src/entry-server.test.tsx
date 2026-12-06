@@ -11,6 +11,13 @@ const pages = {
 };
 
 describe('prerender', () => {
+  it('links the About call to action to the canonical home via the document base', async () => {
+    const { html } = await render('/about');
+
+    expect(html).toMatch(/<a href="\.\/"[^>]*>Get started<\/a>/);
+    expect(html).not.toContain('href="/effortprint"');
+  });
+
   it.each(Object.entries(pages))(
     'renders %s without a browser and without a loader',
     async (route, heading) => {
