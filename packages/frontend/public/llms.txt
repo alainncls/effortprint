@@ -15,3 +15,5 @@ Effortprint is a web application with two tools for Strava activities: an activi
 - [Verax protocol](https://ver.ax)
 - [Linea](https://linea.build)
 - [Strava](https://www.strava.com)
+
+- [Privacy](https://alainnicolas.fr/effortprint/privacy): Strava access, browser storage and public attestations.

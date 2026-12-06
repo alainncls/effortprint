@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React from 'react';
 import styles from './Footer.module.css';
 import poweredByStrava from '@/assets/powered-by-strava.svg';
@@ -34,6 +35,10 @@ export default function Footer(): React.JSX.Element {
             style={{ maskImage: `url("${poweredByStrava}")` }}
           />
         </a>
+
+        <Link className={styles.privacyLink} to="/privacy">
+          Privacy
+        </Link>
 
         <ul className={styles.links}>
           {links.map(({ href, label, icon }) => (

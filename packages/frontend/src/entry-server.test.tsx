@@ -6,6 +6,7 @@ const pages = {
   '/': 'Your efforts, in print',
   '/heatmap': 'Activity heatmap',
   '/attestations': 'Prove your Strava segments onchain',
+  '/privacy': 'Privacy and your data',
   '/about': 'About Effortprint',
 };
 

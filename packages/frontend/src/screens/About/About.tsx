@@ -88,33 +88,10 @@ export default function About(): React.JSX.Element {
 
       <section className={styles.section} id="privacy">
         <h2>Privacy and your data</h2>
-        <ul className={styles.list}>
-          <li>
-            {BRAND} reads your Strava profile and your activities (scope{' '}
-            <code>read,activity:read_all</code>). It does not change your Strava data.
-          </li>
-          <li>
-            The heatmap keeps your activities in the local storage of this browser for 7 days at
-            most. No server stores them. Your access token stays in this browser tab for about 6
-            hours.
-          </li>
-          <li>
-            For an attestation, the signing function reads the activity on Strava with your access
-            token and stores no activity data. The attestation (your wallet address, the segment ID
-            and the completion date) is public on Linea.
-          </li>
-          <li>
-            To delete the local data, log out. To remove the access, revoke this application in{' '}
-            <a
-              href="https://www.strava.com/settings/apps"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              My Apps of the Strava settings
-            </a>
-            .
-          </li>
-        </ul>
+        <p>
+          Effortprint reads but does not change your Strava data. See{' '}
+          <Link to="/privacy">what we read, store and publish</Link>.
+        </p>
       </section>
 
       <section className={styles.section}>

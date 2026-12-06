@@ -128,8 +128,7 @@ export default function Hub(): React.JSX.Element {
             activity name and no route.
           </li>
           <li>
-            {BRAND} is not a Strava product. Read the{' '}
-            <Link to="/about#privacy">privacy details</Link>.
+            {BRAND} is not a Strava product. Read the <Link to="/privacy">privacy details</Link>.
           </li>
         </ul>
       </section>
