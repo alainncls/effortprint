@@ -73,6 +73,7 @@ a {
 
 main p a:not([class]),
 main li a:not([class]) {
+  color: var(--accent-text);
   text-decoration: underline;
 }
 
