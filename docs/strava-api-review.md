@@ -122,7 +122,7 @@ Options for the attestations, from the least to the most change:
 | # | Requirement | Source | Status | Action |
 | --- | --- | --- | --- | --- |
 | S1 | Appropriate security measures | Agreement 11.1(i); Policy §8.1 | OK | CSP, HSTS, OAuth state store with expiry, request size limits, rate limiter (`netlify.toml`, `packages/functions`). |
-| S2 | Breach notice to legal@strava.com within 24 hours | Policy §8.3; Agreement 1.2 | Gap | Write a 5-line incident runbook in `docs/`. |
+| S2 | Breach notice to legal@strava.com within 24 hours | Policy §8.3; Agreement 1.2 | OK | [Incident response runbook](strava-incident-runbook.md). |
 | S3 | Client secret only on the server | Agreement 1.2 | OK | Only in Netlify function environment. |
 | S4 | Cooperate with audits | Agreement 6.2 | OK | No action. |
 

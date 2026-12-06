@@ -124,9 +124,9 @@ export default function About(): React.JSX.Element {
         .
       </p>
 
-      <Link to="/" className={buttonClassName('primary')}>
+      <a href="./" className={buttonClassName('primary')}>
         Get started
-      </Link>
+      </a>
     </main>
   );
 }
