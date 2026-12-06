@@ -5,6 +5,34 @@ import { SITE_URL, usePageMetadata } from '@/hooks/usePageMetadata';
 import { BRAND } from '@/utils/constants';
 import styles from './About.module.css';
 
+export const FAQ = [
+  {
+    question: 'Is Effortprint free?',
+    answer:
+      'The heatmap is free. Publishing an attestation costs a Linea network fee and a portal fee.',
+  },
+  {
+    question: 'Is Effortprint a Strava product?',
+    answer: 'No. It is an independent app that connects to Strava.',
+  },
+  {
+    question: 'What can Effortprint read?',
+    answer:
+      'With your permission it reads your Strava profile and activities, including private activities covered by the requested scope. It cannot change them.',
+  },
+  {
+    question: 'Where is my data stored?',
+    answer:
+      'The heatmap caches activities in this browser for up to seven days. If you publish an attestation, its fields are public on Linea.',
+  },
+  {
+    question: 'How do I revoke access?',
+    answer:
+      'Remove Effortprint in Strava settings under My Apps. Sign out of Effortprint to clear the local cache.',
+  },
+  { question: 'Can I export my heatmap?', answer: 'Yes, as a PNG or SVG.' },
+];
+
 export default function About(): React.JSX.Element {
   usePageMetadata({
     title: `About | ${BRAND}`,
@@ -129,6 +157,24 @@ export default function About(): React.JSX.Element {
           <dd>Typed data signatures</dd>
         </dl>
       </section>
+
+      <section className={styles.section}>
+        <h2>Frequently asked questions</h2>
+        {FAQ.map(({ question, answer }) => (
+          <div key={question}>
+            <h3>{question}</h3>
+            <p>{answer}</p>
+          </div>
+        ))}
+      </section>
+
+      <p>
+        Built by{' '}
+        <a href="https://alainnicolas.fr/en/projects/strava-segment-attestations/">
+          Alain Nicolas (alain.linea.eth)
+        </a>
+        .
+      </p>
 
       <Link to="/" className={buttonClassName('primary')}>
         Get started

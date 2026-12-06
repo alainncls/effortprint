@@ -79,30 +79,53 @@ export default function Attestations(): React.JSX.Element {
 
       <main className={styles.main}>
         {!isAuthenticated ? (
-          <section className={styles.hero}>
-            <div className={styles.pitch}>
-              <h1 className={styles.title}>Prove your Strava segments onchain</h1>
-              <p className={styles.lead}>
-                Turn a segment you completed into a Verax attestation on Linea. Anyone can verify
-                it.
+          <>
+            <section className={styles.hero}>
+              <div className={styles.pitch}>
+                <h1 className={styles.title}>Prove your Strava segments onchain</h1>
+                <p className={styles.lead}>
+                  Turn a segment you completed into a Verax attestation on Linea. Anyone can verify
+                  it.
+                </p>
+                <StravaLoginButton />
+              </div>
+              <ol className={styles.steps}>
+                <li>
+                  <strong>Connect Strava</strong>
+                  <span>Read-only access to your activities.</span>
+                </li>
+                <li>
+                  <strong>Pick a segment</strong>
+                  <span>From one of your recent activities.</span>
+                </li>
+                <li>
+                  <strong>Attest</strong>
+                  <span>Signed by the backend, recorded on Linea.</span>
+                </li>
+              </ol>
+            </section>
+            <section className={styles.guide}>
+              <h2>What goes onchain?</h2>
+              <p>
+                A Strava segment is a defined stretch of a route, such as a climb or a sprint. After
+                connecting Strava, pick a segment from a recent activity. Effortprint checks that
+                your activity contains the effort and signs the result so the Verax portal on Linea
+                can verify it.
               </p>
-              <StravaLoginButton />
-            </div>
-            <ol className={styles.steps}>
-              <li>
-                <strong>Connect Strava</strong>
-                <span>Read-only access to your activities.</span>
-              </li>
-              <li>
-                <strong>Pick a segment</strong>
-                <span>From one of your recent activities.</span>
-              </li>
-              <li>
-                <strong>Attest</strong>
-                <span>Signed by the backend, recorded on Linea.</span>
-              </li>
-            </ol>
-          </section>
+              <p>
+                A Verax attestation is a record written onchain. It contains your wallet address,
+                the Strava segment ID and the date you completed it. That record is public and
+                remains in the chain history; it is not a copy of your full activity or GPS track.
+              </p>
+              <p>
+                You need a wallet that works with Linea and enough ETH on Linea to pay both the
+                network fee and the portal fee. Nothing is written until you confirm the transaction
+                in your wallet. After confirmation, open the resulting record in the{' '}
+                <a href="https://explorer.ver.ax/">Verax Explorer</a> to inspect the attestation,
+                its issuer and its fields.
+              </p>
+            </section>
+          </>
         ) : (
           <Activities
             activities={activities}
