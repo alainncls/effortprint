@@ -1,6 +1,6 @@
 # Strava API review: checklist and plan
 
-Status on 2026-12-04: **not ready to submit.** Do not submit the review form before the blocking items in section 4 are closed.
+Status on 2026-12-06: **not ready to submit.** Do not submit the review form before the blocking items in section 4 are closed.
 
 Tracking issue: #75. The owner validated the attestations and the heatmap on 2026-11-29.
 
@@ -15,7 +15,7 @@ This document is a reading of public texts, not legal advice.
 
 ## 2. Sources
 
-All read on 2026-12-04.
+Read on 2026-12-04 and rechecked on 2026-12-06. The public Agreement and Policy still show an effective date of June 1, 2026. The public documentation does not verify this app’s private settings or grant it an exception.
 
 | Source | Version | Use |
 | --- | --- | --- |
@@ -130,7 +130,7 @@ Options for the attestations, from the least to the most change:
 
 Do the steps in this order. Each step is one pull request.
 
-1. **Decide the attestation scope (owner).** Send Q1 to developers@strava.com. Until the answer, keep the attestations for the owner only. Set the portal fee to 0 or turn the feature off (C1 to C5).
+1. **Decide the attestation scope (owner).** Send Q1 to developers@strava.com. Until written authorization covers the behavior, disable the Strava-derived signing flow in any candidate for public review (server-side, not just hiding the UI). An owner-only mode or a zero portal fee does not resolve third-party disclosure or permanence (C1 to C5).
 2. **Privacy policy, terms and contact** (P1 to P7). New `/privacy` route, footer links, consent line next to the Connect buttons, update `sitemap.xml` and `llms.txt`.
 3. **Deletion and revocation** (D3 to D5, D9, P8). Cache age 48 hours, clear on 401 and 403, "Delete my data" with `/oauth/revoke` and a confirmation, check the granted scope.
 4. **Deauthorization webhook** (D8). Netlify function with the challenge response, a `verify_token` from the environment, a 200 answer in less than 2 seconds, and tests. Create the subscription once with `POST /push_subscriptions`.
@@ -151,7 +151,7 @@ Confirm the fields on the form itself; the developer site does not list them.
 | Client ID | From the Strava API settings |
 | Description | A free web app. It shows a connected athlete a calendar of their own activities, and lets them export it as an image. |
 | Scopes | `read,activity:read_all`, with the reason: private activities are part of the calendar of the athlete. |
-| Data storage | No server storage. Browser cache of 48 hours (after step 3), no location data. |
+| Data storage | No server storage of activity data. Browser cache of 48 hours (after step 3), no location data. Short-lived OAuth state is stored separately. |
 | Deletion | Logout, "Delete my data", revocation webhook. |
 | Privacy policy | https://alainnicolas.fr/effortprint/privacy (after step 2) |
 | Current athletes and expected growth | From the settings page; owner estimate |
@@ -177,6 +177,22 @@ Still to capture: the Strava authorization page with the requested scopes, `/pri
 - CI: lint, type check, unit tests (frontend, functions, contracts), Playwright end-to-end tests on desktop and mobile, including 429 handling and an accessibility check of the heatmap.
 - Security: CSP and headers in `netlify.toml`; OAuth state retention in `docs/oauth-state-retention.md`.
 - Operations: the runbook of step 6, and the webhook logs of step 4.
+
+### 6.4 Evidence required to sign off the release candidate
+
+Record the tested commit, preview URL and UTC date with each artifact. Keep raw production evidence private; use fixtures or redact athlete IDs, identifiers in URLs, tokens and account details before sharing screenshots.
+
+| Gate | Evidence to collect | Pass condition |
+| --- | --- | --- |
+| Access and consent | Owner settings plus an authorization screen capture | Capacity, active subscription, callback, read limits and scope match the form; denied or partial consent does not load the heatmap. |
+| Visibility | Test with two separate fixture athletes, including a private activity | The second session cannot read the first athlete's cache or see their activities in the UI or analytics. |
+| Retention and deletion | Browser storage snapshots before and after logout, token failure, deletion and remote revocation | No stale activity remains accessible after the relevant cleanup flow; record any browser-offline limit explicitly. A webhook acknowledgment alone does not clear a browser cache. |
+| Webhook | Redacted subscription receipt, challenge/deauthorization test and delivery timing | Subscription is active; deauthorization is processed; event handling is idempotent and contains no identifying data in logs. |
+| Attestations | Preview configuration and a negative integration test | Unless covered by written authorization, the UI and direct signing requests cannot publish Strava-derived attestations in the review candidate. |
+| Rate limits | Redacted peak request counts and replay of throttle/429 behavior | Sync backs off without creating a retry storm and stays within the app-specific settings. |
+| Privacy and branding | Public policy URL, browser captures of the button, heatmap and activity links, deletion confirmation and export | Text reflects what the deployed candidate actually does. Do not copy planned retention or deletion behavior into the form as a current fact. |
+
+**Current handoff:** the six fixture screenshots in §6.2 are preparation evidence, not proof of production compliance. Attach final screenshots and private API settings after deploying a candidate and closing the gates above. Do not submit while the signing scope, the deletion flow or the policy is unresolved.
 
 ## 7. Submission steps
 
