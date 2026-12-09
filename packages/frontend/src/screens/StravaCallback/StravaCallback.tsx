@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { usePageMetadata } from '@/hooks/usePageMetadata';
 import { useStravaAuth } from '@/hooks/useStravaAuth';

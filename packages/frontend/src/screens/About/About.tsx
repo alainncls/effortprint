@@ -1,5 +1,5 @@
 import { toolSchema } from '@/utils/pageSchema';
-import React from 'react';
+import type React from 'react';
 import { Link } from 'react-router-dom';
 import { buttonClassName } from '@/components/Button/buttonClassName';
 import { usePageMetadata } from '@/hooks/usePageMetadata';

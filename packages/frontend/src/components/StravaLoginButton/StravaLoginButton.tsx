@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import type React from 'react';
+import { useState } from 'react';
 import styles from './StravaLoginButton.module.css';
 import connectWithStrava from '@/assets/btn_strava.svg';
 import { STRAVA_AUTH_URL } from '@strava-attestations/shared';

@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import type React from 'react';
+import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { DayTotal } from '@/utils/heatmap';
 import { formatActivityType, formatDayKey, formatDistance, formatDuration } from '@/utils/format';

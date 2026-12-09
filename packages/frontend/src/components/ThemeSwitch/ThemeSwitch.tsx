@@ -1,4 +1,5 @@
-import React, { useSyncExternalStore } from 'react';
+import type React from 'react';
+import { useSyncExternalStore } from 'react';
 import { onThemeChange, readThemeMode, setThemeMode, type ThemeMode } from '@/utils/theme';
 import styles from './ThemeSwitch.module.css';
 

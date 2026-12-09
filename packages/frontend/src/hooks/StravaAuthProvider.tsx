@@ -1,4 +1,5 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import type React from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import type { AuthState, StravaAthlete } from '@strava-attestations/shared';
 import { StravaAuthContext, type StravaAuth } from './useStravaAuth';
 import { STORAGE_KEYS } from '@/utils/constants';

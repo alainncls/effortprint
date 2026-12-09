@@ -1,4 +1,5 @@
-import React, { Suspense, lazy } from 'react';
+import type React from 'react';
+import { Suspense, lazy } from 'react';
 import type { Activity } from '@strava-attestations/shared';
 import { Modal } from '@/components/Modal/Modal';
 import { IS_WALLET_CONFIGURED } from '@/utils/constants';
