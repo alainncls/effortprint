@@ -19,7 +19,7 @@ catalog:
   '@reown/appkit-adapter-wagmi': 2.0.0
 
   # Wagmi & Viem
-  '@tanstack/react-query': 5.108.0
+  '@tanstack/react-query': 5.108.4
 
   # Testing
   '@testing-library/jest-dom': 7.0.1
@@ -27,49 +27,54 @@ catalog:
   tsx: 4.23.15
 
   # Types
-  '@types/node': 24.19.2
-  '@types/react': 19.3.0
+  '@types/node': 24.19.4
+  '@types/react': 19.3.3
   '@types/react-dom': 19.3.0
 
   # Verax
   '@verax-attestation-registry/verax-contracts': 10.0.0
   '@verax-attestation-registry/verax-sdk': 5.4.0
   '@vitejs/plugin-react': 6.3.0
-  '@vitest/coverage-v8': 5.1.1
-  '@wagmi/connectors': 8.2.4
-  '@wagmi/core': 3.6.9
+  '@vitest/coverage-v8': 5.1.2
+  '@wagmi/connectors': 8.2.5
+  '@wagmi/core': 3.6.10
 
   # Linting & Formatting
-  eslint: 10.15.0
-  eslint-config-prettier: 10.1.8
-  globals: 17.14.0
+  eslint: 10.16.0
+  eslint-config-prettier: 10.1.9
+  globals: 17.15.0
 
   # Solidity
-  hardhat: 3.22.0
+  hardhat: 3.24.0
   prettier: 3.10.1
 
   # React
   react: 19.3.1
   react-dom: 19.3.1
-  react-router-dom: 7.18.5
+  react-router-dom: 7.18.7
 
   # TypeScript: `tsc` is TS 7; the `typescript` API stays on TS 6 for typescript-eslint and tsup.
   '@typescript/native': npm:typescript@7.0.2
   typescript: npm:@typescript/typescript6@6.0.2
-  typescript-eslint: 8.73.0
-  viem: 2.58.0
-  vite: 8.3.8
-  vitest: 5.1.1
-  wagmi: 3.7.11
+  typescript-eslint: 8.74.0
+  viem: 2.58.8
+  vite: 8.4.1
+  vitest: 5.1.2
+  wagmi: 3.7.12
 minimumReleaseAge: 10080
 overrides:
+  # GHSA-w3gc-668g-rf8f: patch cross-spawn without leaving the 7.x line.
+  'cross-spawn@>=7 <7.1.1': 7.1.1
+  # GHSA-37g9-w4hg-h9qr: keep each ws consumer on its current major.
+  'ws@>=7 <7.5.14': 7.5.14
+  'ws@>=8 <8.23.0': 8.23.1
   # GHSA-mrhx-c7xc-m3w5 / CVE-2023-54404: Reown AppKit 2.0.0 (appkit-wallet) still
   # resolves Zod 3.x. Zod 4.6.6 is the first patched release; retain this exact override
   # until the upstream graph publishes an explicitly compatible resolution.
   zod: 4.6.6
   '@graphql-tools/utils': 12.1.0
   # Transitive @types/* packages accept any @types/node; keep a single version aligned with the Node 24 runtime.
-  '@types/node': 24.19.2
+  '@types/node': 24.19.4
   # GHSA-3g3m-2fjr-6pw4 and GHSA-g3hv-75wg-m249: solhint 6.2.5 pins glob ^13,
   # which has no patched release and resolves vulnerable minimatch 10.x.
   'solhint>glob': 14.0.6
