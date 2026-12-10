@@ -13,14 +13,14 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@netlify/blobs": "11.1.9",
+    "@netlify/blobs": "11.1.12",
     "@strava-attestations/shared": "workspace:*",
     "viem": "catalog:"
   },
   "devDependencies": {
-    "@netlify/functions": "6.1.1",
+    "@netlify/functions": "6.1.2",
     "@opentelemetry/api": "catalog:",
-    "@types/node": "24.19.2",
+    "@types/node": "24.19.4",
     "@typescript/native": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",

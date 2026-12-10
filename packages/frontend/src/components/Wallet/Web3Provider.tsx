@@ -1,4 +1,5 @@
-import React, { type ReactNode } from 'react';
+import type React from 'react';
+import { type ReactNode } from 'react';
 import { createAppKit } from '@reown/appkit/react';
 import { EvmWagmiAdapter } from './evmWagmiAdapter';
 import { baseAccount } from '@wagmi/connectors/baseAccount';

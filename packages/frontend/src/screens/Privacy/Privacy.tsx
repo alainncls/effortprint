@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { SITE_URL, usePageMetadata } from '@/hooks/usePageMetadata';
 import { BRAND } from '@/utils/constants';
 import styles from '@/screens/About/About.module.css';

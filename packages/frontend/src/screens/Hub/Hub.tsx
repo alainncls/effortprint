@@ -1,5 +1,5 @@
 import { homeSchema } from '@/utils/pageSchema';
-import React from 'react';
+import type React from 'react';
 import { Link } from 'react-router-dom';
 import StravaLoginButton from '@/components/StravaLoginButton/StravaLoginButton';
 import { buttonClassName } from '@/components/Button/buttonClassName';

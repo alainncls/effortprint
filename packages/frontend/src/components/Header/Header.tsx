@@ -1,4 +1,5 @@
-import React, { Suspense, lazy, useCallback, useState } from 'react';
+import type React from 'react';
+import { Suspense, lazy, useCallback, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useStravaAuth } from '@/hooks/useStravaAuth';
 import { BRAND, IS_WALLET_CONFIGURED } from '@/utils/constants';

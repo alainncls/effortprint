@@ -1,4 +1,5 @@
-import React, { useMemo, useRef, useState } from 'react';
+import type React from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { shadeLevel, type DayMap, type Layout, type Metric } from '@/utils/heatmap';
 import { formatDayKey, formatDistance, formatDuration } from '@/utils/format';
 import styles from './Heatmap.module.css';

@@ -1,6 +1,7 @@
 import { toolSchema } from '@/utils/pageSchema';
 import HeatmapPreview from '@/screens/Hub/HeatmapPreview';
-import React, {
+import type React from 'react';
+import {
   useCallback,
   useEffect,
   useLayoutEffect,

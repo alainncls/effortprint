@@ -1,4 +1,5 @@
-import React, { useId, useState } from 'react';
+import type React from 'react';
+import { useId, useState } from 'react';
 import type { HeatmapSettings } from '@/utils/activityStore';
 import { PALETTES, shadesFor } from '@/utils/heatmapPalettes';
 import { formatActivityType } from '@/utils/format';

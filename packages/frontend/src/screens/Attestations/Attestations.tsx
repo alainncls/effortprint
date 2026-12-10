@@ -1,5 +1,6 @@
 import { toolSchema } from '@/utils/pageSchema';
-import React, { useCallback, useState } from 'react';
+import type React from 'react';
+import { useCallback, useState } from 'react';
 import Loader from '@/components/Loader/Loader';
 import StravaLoginButton from '@/components/StravaLoginButton/StravaLoginButton';
 import Activities from '@/components/Activities/Activities';

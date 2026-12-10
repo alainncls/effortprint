@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { buttonClassName, type ButtonVariant } from './buttonClassName';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

@@ -1,4 +1,5 @@
-import React, { memo, useCallback } from 'react';
+import type React from 'react';
+import { memo, useCallback } from 'react';
 import type { Segment } from '@strava-attestations/shared';
 import { formatDate, formatDistance } from '@/utils/format';
 import { Button } from '@/components/Button/Button';
