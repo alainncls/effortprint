@@ -18,7 +18,7 @@
     "viem": "catalog:"
   },
   "devDependencies": {
-    "@netlify/functions": "6.1.2",
+    "@netlify/functions": "6.2.0",
     "@opentelemetry/api": "catalog:",
     "@types/node": "24.19.4",
     "@typescript/native": "catalog:",
