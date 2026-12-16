@@ -19,7 +19,7 @@ catalog:
   '@reown/appkit-adapter-wagmi': 2.0.0
 
   # Wagmi & Viem
-  '@tanstack/react-query': 5.108.4
+  '@tanstack/react-query': 5.108.7
 
   # Testing
   '@testing-library/jest-dom': 7.0.1
@@ -34,19 +34,19 @@ catalog:
   # Verax
   '@verax-attestation-registry/verax-contracts': 10.0.0
   '@verax-attestation-registry/verax-sdk': 5.4.0
-  '@vitejs/plugin-react': 6.3.0
+  '@vitejs/plugin-react': 6.3.1
   '@vitest/coverage-v8': 5.1.2
   '@wagmi/connectors': 8.2.5
   '@wagmi/core': 3.6.10
 
   # Linting & Formatting
   eslint: 10.16.0
-  eslint-config-prettier: 10.1.9
+  eslint-config-prettier: 10.2.0
   globals: 17.15.0
 
   # Solidity
   hardhat: 3.24.0
-  prettier: 3.10.1
+  prettier: 3.10.2
 
   # React
   react: 19.3.1
@@ -56,9 +56,9 @@ catalog:
   # TypeScript: `tsc` is TS 7; the `typescript` API stays on TS 6 for typescript-eslint and tsup.
   '@typescript/native': npm:typescript@7.0.2
   typescript: npm:@typescript/typescript6@6.0.2
-  typescript-eslint: 8.74.0
-  viem: 2.58.8
-  vite: 8.4.1
+  typescript-eslint: 8.75.0
+  viem: 2.58.10
+  vite: 8.4.2
   vitest: 5.1.2
   wagmi: 3.7.12
 minimumReleaseAge: 10080
