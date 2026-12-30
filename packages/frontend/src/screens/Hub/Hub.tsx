@@ -111,7 +111,8 @@ export default function Hub(): React.JSX.Element {
         </h2>
         <ul className={styles.facts}>
           <li>
-            Heatmap data stays in this browser. It is deleted after 7 days, or when you log out.
+            Heatmap data stays in this browser. The heatmap stops reusing it after 48 hours and
+            logging out clears it.
           </li>
           <li>
             An attestation is public and permanent on Linea. It contains your wallet address, the

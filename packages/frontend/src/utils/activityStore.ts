@@ -1,7 +1,7 @@
 import type { ActivityCache, Metric } from '@/utils/heatmap';
 import { DEFAULT_PALETTE, PALETTES } from '@/utils/heatmapPalettes';
 
-const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const MAX_AGE_MS = 48 * 60 * 60 * 1000;
 const SETTINGS_KEY = 'effortprint.heatmap.settings.v1';
 
 const cacheKey = (athleteId: number): string => `effortprint.activities.v1.${String(athleteId)}`;
@@ -26,7 +26,11 @@ export function readCache(athleteId: number, now = Date.now()): ActivityCache | 
   ) {
     return null;
   }
-  if (now - cache.syncedAt > MAX_AGE_MS) {
+  if (
+    !Number.isFinite(cache.syncedAt) ||
+    cache.syncedAt > now ||
+    now - cache.syncedAt >= MAX_AGE_MS
+  ) {
     clearCache(athleteId);
     return null;
   }

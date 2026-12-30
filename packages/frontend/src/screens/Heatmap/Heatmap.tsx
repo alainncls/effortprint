@@ -405,9 +405,9 @@ export default function Heatmap(): React.JSX.Element {
           </p>
           <p>
             Export a PNG for a training log or an SVG if you need an image that scales cleanly. The
-            heatmap uses read-only Strava access. Its activity cache stays in this browser for up to
-            seven days; signing out clears it. The example below uses generated data, not a Strava
-            account.
+            heatmap uses read-only Strava access. It reuses cached activities in this browser for up
+            to 48 hours after a full sync. Signing out clears the cache. The example below uses
+            generated data, not a Strava account.
           </p>
           <HeatmapPreview />
         </section>

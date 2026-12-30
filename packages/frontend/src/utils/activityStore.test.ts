@@ -48,8 +48,17 @@ describe('activity cache', () => {
     expect(readCache(42, now)).toBeNull();
   });
 
-  it('deletes a cache older than 7 days', () => {
-    writeCache({ ...cache, syncedAt: now - 8 * DAY });
+  it('deletes an existing cache at the 48-hour boundary', () => {
+    const expiresAt = now - 2 * DAY;
+    writeCache({ ...cache, syncedAt: expiresAt + 1 });
+    expect(readCache(42, now)).not.toBeNull();
+    writeCache({ ...cache, syncedAt: expiresAt });
+    expect(readCache(42, now)).toBeNull();
+    expect(localStorage.getItem(key)).toBeNull();
+  });
+
+  it('deletes a cache dated in the future', () => {
+    writeCache({ ...cache, syncedAt: now + DAY });
     expect(readCache(42, now)).toBeNull();
     expect(localStorage.getItem(key)).toBeNull();
   });
