@@ -1,13 +1,13 @@
 # Strava API review: checklist and plan
 
-Status on 2026-12-06: **not ready to submit.** Do not submit the review form before the blocking items in section 4 are closed.
+Status on 2026-12-30: **not ready to submit.** Do not submit the review form before the blocking items in section 4 are closed.
 
 Tracking issue: #75. The owner validated the attestations and the heatmap on 2026-11-29.
 
 ## 1. Summary
 
 - Effortprint has the self-service capacity of 10 athletes. More athletes need a Strava review. Strava can refuse, and gives no review time.
-- The heatmap is close to compliant. It reads only the data of the connected athlete, shows it only to that athlete, keeps no location data, and keeps a browser cache of 7 days at most.
+- The heatmap reads only the data of the connected athlete, shows it only to that athlete, keeps no location data, and stops reusing activity snapshots after 48 hours. The public privacy page and footer link are in place. Consent, revocation and cleanup still need review.
 - **The onchain attestations are the main risk.** An attestation writes a Strava segment ID and an effort date to Linea. The record is public, permanent and readable by other apps. The 2026 API Policy prohibits disclosure of Strava Data to third parties (§5.10), storage outside a 7-day cache (§6.2), Persistent Indexes (§5.5), and requires deletion on request (§2.5, §6.3, §7.4). An immutable public record cannot meet these rules. The contract fee is a second risk (§5.8).
 - Recommendation: before the submission, get a written position from developers@strava.com on the attestations. If Strava does not accept them, submit the review for the heatmap only, and turn off the attestations for athletes beyond the owner.
 
@@ -15,7 +15,7 @@ This document is a reading of public texts, not legal advice.
 
 ## 2. Sources
 
-Read on 2026-12-04 and rechecked on 2026-12-06. The public Agreement and Policy still show an effective date of June 1, 2026. The public documentation does not verify this app’s private settings or grant it an exception.
+Read on 2026-12-04. On 2026-12-30 the public API Policy still showed an effective date of June 1, 2026, and the onboarding documentation still described review after ten connected athletes. The public documentation does not verify this app’s private settings or grant it an exception.
 
 | Source | Version | Use |
 | --- | --- | --- |
@@ -36,13 +36,13 @@ Strava can change these texts at any time (Agreement, preamble and 14.4.1). Read
 | Capacity | 10 athletes, tier Standard, read limit 200 / 15 min and 2,000 / day | Strava API settings, 2026-11-21 |
 | Scope | `read,activity:read_all` | `packages/frontend/src/components/StravaLoginButton/StravaLoginButton.tsx` |
 | Token | Access token in `sessionStorage`, about 6 hours. No refresh token goes to the browser or to a store. | `packages/functions/src/auth.ts`, `StravaAuthProvider.tsx` |
-| Heatmap cache | `localStorage`, per athlete. Fields: id, name, sport type, local start date, distance, moving time. No location, no polyline. Deleted after 7 days and at logout. | `packages/frontend/src/utils/activityStore.ts`, `utils/heatmap.ts` |
+| Heatmap cache | `localStorage`, per athlete. Fields: id, name, sport type, local start date, distance, moving time. No location or polyline. Discarded at logout or on the first read at least 48 hours after a full sync. | `packages/frontend/src/utils/activityStore.ts`, `utils/heatmap.ts` |
 | Full sync | At most one each 24 hours; it replaces the cache | `hooks/useHeatmapSync.ts` |
 | Attestation check | `sign` function reads the activity with the token of the athlete, checks the owner, returns an EIP-712 signature. It stores nothing. | `packages/functions/src/sign.ts` |
 | Onchain payload | Wallet address, segment ID, completion date (Verax schema `SCHEMA_ID`) | `packages/shared/src/constants.ts`, `packages/contracts/src/StravaPortal.sol` |
 | Fee | Portal fee, default 0.0001 ETH, paid by the athlete | `StravaPortal.sol` (`fee`) |
 | Deauthorization | No webhook. Logout clears the local cache. The About page links to Strava "My Apps". | `About.tsx`, `StravaAuthProvider.tsx` |
-| Privacy text | Section "Privacy and your data" on `/about`. No separate privacy policy, no terms, no support contact. | `About.tsx` |
+| Privacy text | Dedicated `/privacy` page linked from the footer. The page describes scopes, cache, revocation and permanent onchain publication. | `Privacy.tsx`, `Footer.tsx` |
 | Public URL | `https://alainnicolas.fr/effortprint/`, served through the portfolio proxy. The OAuth redirect on this host is `/effortprint/oauth`. | `main.tsx`, `StravaLoginButton.tsx`, `constants.ts` |
 | Analytics | Google Analytics after an opt-in banner, on `alainnicolas.fr` only. It sends page paths, not `/oauth`. Insights on the other hosts, when enabled. | `public/project-analytics.js`, `hooks/useInsights.ts` |
 | Brand | "Connect with Strava" button, "Powered by Strava" in the footer, "View on Strava" in the heatmap day panel. Name has no "Strava". | Screenshots 01, 02, 03 |
@@ -67,7 +67,7 @@ Status: **OK** (meets the rule), **Gap** (change needed), **Block** (blocks the 
 | # | Requirement | Source | Status | Action |
 | --- | --- | --- | --- | --- |
 | P1 | Express authorization before any access, with data types, collection, withdrawal and deletion | Policy §2.1, §7.2 | Gap | Add a short consent text next to each Connect button with a link to the privacy policy. |
-| P2 | A lawful privacy policy (GDPR, UK GDPR), linked prominently | Policy §7.3 | Block | Publish `/privacy`. Link it from the footer and the Connect buttons. |
+| P2 | A lawful privacy policy (GDPR, UK GDPR), linked prominently | Policy §7.3 | Block | `/privacy` and the footer link are live. Add the policy to the consent flow and complete the policy gaps below. |
 | P3 | Privacy policy states that Strava can use Usage Data | Policy §6.5 | Block | Include in `/privacy`. |
 | P4 | Privacy policy discloses Personal Data sent to Strava | Policy §7.5 | Block | Include in `/privacy` (OAuth code, token, requests). |
 | P5 | Support contact and account links | Policy §2.4 | Gap | Add a contact address in the footer and in `/privacy`. |
@@ -82,7 +82,7 @@ Status: **OK** (meets the rule), **Gap** (change needed), **Block** (blocks the 
 | D1 | Show the data of a user only to that user | Agreement highlights; Policy §2.3, §6.2 | OK for the heatmap | The export is an image the athlete makes and shares by their own action. Ask Strava if this is acceptable (Q2). |
 | D2 | Cache 7 days at most | Policy §6.2 | OK | `MAX_AGE_MS` in `activityStore.ts`. |
 | D3 | Remove from the cache a resource that Strava no longer returns, immediately | Policy §6.2 | Gap | A full sync replaces the cache, but only once a day. Also remove an activity when a request for it returns 404. |
-| D4 | Reflect deletions on Strava within 48 hours | Policy §6.3 | Gap | Reduce the cache age to 48 hours, or force a full sync when the cache is older than 48 hours. |
+| D4 | Reflect deletions on Strava within 48 hours | Policy §6.3 | Gap | Expiry at 48 hours prevents reusing the persisted snapshot on its next read. Test deletion while a tab stays open, and validate cleanup on revocation. |
 | D5 | Delete on request or on revocation, confirm in writing, within 30 days | Policy §2.5, §7.4 | Gap | Server: nothing stored. Browser: clear the cache on any 401 or 403. Add a "Delete my data" action that clears the cache and calls `/oauth/revoke`, then shows a confirmation. |
 | D6 | No location data cached or stored | Policy §5.7 | OK | Not in `StoredActivity`. |
 | D7 | No Persistent Index, no bulk export, no AI use | Policy §5.3, §5.5, §5.6 | OK for the heatmap | No server store, no AI processing. |
@@ -131,8 +131,8 @@ Options for the attestations, from the least to the most change:
 Do the steps in this order. Each step is one pull request.
 
 1. **Decide the attestation scope (owner).** Send Q1 to developers@strava.com. Until written authorization covers the behavior, disable the Strava-derived signing flow in any candidate for public review (server-side, not just hiding the UI). An owner-only mode or a zero portal fee does not resolve third-party disclosure or permanence (C1 to C5).
-2. **Privacy policy, terms and contact** (P1 to P7). New `/privacy` route, footer links, consent line next to the Connect buttons, update `sitemap.xml` and `llms.txt`.
-3. **Deletion and revocation** (D3 to D5, D9, P8). Cache age 48 hours, clear on 401 and 403, "Delete my data" with `/oauth/revoke` and a confirmation, check the granted scope.
+2. **Privacy policy, terms and contact** (P1 to P7). Complete the existing `/privacy` route and add a consent line next to the Connect buttons.
+3. **Deletion and revocation** (D3 to D5, D9, P8). Test the 48-hour expiry against an open tab and verify removal on 401 and 403. Add "Delete my data" with `/oauth/revoke` and a confirmation, and check the granted scope.
 4. **Deauthorization webhook** (D8). Netlify function with the challenge response, a `verify_token` from the environment, a 200 answer in less than 2 seconds, and tests. Create the subscription once with `POST /push_subscriptions`.
 5. **Brand fixes** (B2, B3). "View on Strava" in the attestations screens; confirm the logo files.
 6. **Rate-limit throttle and runbook** (A6, S2).
@@ -151,9 +151,9 @@ Confirm the fields on the form itself; the developer site does not list them.
 | Client ID | From the Strava API settings |
 | Description | A free web app. It shows a connected athlete a calendar of their own activities, and lets them export it as an image. |
 | Scopes | `read,activity:read_all`, with the reason: private activities are part of the calendar of the athlete. |
-| Data storage | No server storage of activity data. Browser cache of 48 hours (after step 3), no location data. Short-lived OAuth state is stored separately. |
+| Data storage | No server storage of activity data. The browser reuses a snapshot for up to 48 hours after a full sync and removes it on the next read after expiry. No location data. Short-lived OAuth state is stored separately. |
 | Deletion | Logout, "Delete my data", revocation webhook. |
-| Privacy policy | https://alainnicolas.fr/effortprint/privacy (after step 2) |
+| Privacy policy | https://alainnicolas.fr/effortprint/privacy (live, outstanding items in §4.2) |
 | Current athletes and expected growth | From the settings page; owner estimate |
 | API use | Requests per sync, daily peak from the settings page |
 

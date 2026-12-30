@@ -16,7 +16,7 @@ export const FAQ = [
   {
     question: 'Where is my data stored?',
     answer:
-      'The heatmap caches activities in this browser for up to seven days. If you publish an attestation, its fields are public on Linea.',
+      'The heatmap uses an activity cache in this browser for up to 48 hours after a full sync. If you publish an attestation, its fields are public on Linea.',
   },
   {
     question: 'How do I revoke access?',

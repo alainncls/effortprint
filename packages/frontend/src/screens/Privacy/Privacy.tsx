@@ -25,7 +25,7 @@ export default function Privacy(): React.JSX.Element {
     <main className={styles.main}>
       <h1 className={styles.title}>Privacy and your data</h1>
       <p>
-        Last updated <time dateTime="2026-12-06">December 6, 2026</time>
+        Last updated <time dateTime="2026-12-30">December 30, 2026</time>
       </p>
       <section className={styles.section}>
         <h2>Strava data</h2>
@@ -35,9 +35,9 @@ export default function Privacy(): React.JSX.Element {
             <code>read,activity:read_all</code>). It does not change your Strava data.
           </li>
           <li>
-            The heatmap keeps your activities in the local storage of this browser for 7 days at
-            most. No server stores them. Your access token stays in this browser tab for about 6
-            hours.
+            The heatmap reuses activities stored in this browser for up to 48 hours after a full
+            sync. It clears an expired cache the next time it checks the cache. No server stores
+            those activities. Your access token stays in this browser tab for about 6 hours.
           </li>
           <li>
             For an attestation, the signing function reads the activity on Strava with your access

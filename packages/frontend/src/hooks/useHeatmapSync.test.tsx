@@ -95,7 +95,7 @@ describe('useHeatmapSync', () => {
   });
 
   it('merges an incremental sync by id and keeps syncedAt', async () => {
-    const syncedAt = Date.now() - 2 * DAY;
+    const syncedAt = Date.now() - DAY;
     writeCache({
       version: 1,
       athleteId: 42,
