@@ -38,7 +38,7 @@ Two tools for your Strava activities, at [alainnicolas.fr/effortprint](https://a
 
 ## Prerequisites
 
-- **Node.js** 24.22.3 (pinned in `.nvmrc` and `devEngines`)
+- **Node.js** 24.24.0 (pinned in `.nvmrc` and `devEngines`)
 - **pnpm** 12.21.0 (pinned in `packageManager` and `devEngines`; other package managers are not supported)
 
 ## Quick Start
