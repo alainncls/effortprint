@@ -10,8 +10,10 @@ async function top(locator: Locator): Promise<number> {
   return box.y;
 }
 
-// Same weekday, one week apart: ArrowLeft moves from one to the other in any year.
-const year = new Date().getFullYear();
+// Anchor fixtures and the browser to the same calendar year.
+const today = new Date('2027-01-14T12:00:00Z');
+const year = today.getUTCFullYear();
+// Same weekday, one week apart: ArrowLeft moves from one to the other.
 const runDay = `${String(year)}-01-02`;
 const rideDay = `${String(year)}-01-09`;
 const activities = [
@@ -28,6 +30,8 @@ const activities = [
 ].map(({ day, time, ...a }) => ({ ...a, start_date_local: `${day}T07:30:00Z`, moving_time: time }));
 
 test('syncs, filters, opens a day and passes an accessibility check', async ({ page }) => {
+  // Both activity days must be in the past, even when CI runs in early January.
+  await page.clock.setFixedTime(today);
   const scripts: number[] = [];
   const pages: string[] = [];
   page.on('response', async (response) => {
